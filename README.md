@@ -8,7 +8,7 @@
 
 <img src="docs/overview.svg" alt="Artificial Inductive Bias: conceptual workflow of the published method" width="100%">
 
-[Paper](https://doi.org/10.1016/j.neucom.2025.131122) · [Getting started](#getting-started) · [Data and reproducibility](#data-and-reproducibility) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.neucom.2025.131122) - [Getting started](#getting-started) - [Data and reproducibility](#data-and-reproducibility) - [Citation](#citation)
 
 </div>
 
@@ -82,4 +82,4 @@ The repository's original software is distributed under the [MIT License](LICENS
 
 ## Contact
 
-Patricia A. Apellániz · [Research website](https://patricia-a-apellaniz.github.io/) · [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
+Patricia A. Apellániz - [Research website](https://patricia-a-apellaniz.github.io/) - [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
