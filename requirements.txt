@@ -6,3 +6,8 @@ colorama
 tabulate
 matplotlib
 seaborn
+torch
+joblib
+scipy
+tqdm
+PyYAML
