@@ -4,8 +4,10 @@
 
 
 # Packages to import
+import argparse
 import os
 import pickle
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -370,9 +372,21 @@ def preprocess_by_name(d_name):
 
 # Preprocess and save each dataset in the corresponding folder; run this code to obtain the preprocessed data
 if __name__ == '__main__':
-    for dataset_name in ['adult', 'news', 'king', 'intrusion']:
+    parser = argparse.ArgumentParser(description='Regenerate benchmark preprocessing into a separate directory.')
+    parser.add_argument('--output-dir', type=Path,
+                        default=Path(__file__).resolve().parent / 'processed_data_old')
+    parser.add_argument('--overwrite', action='store_true',
+                        help='Allow replacing existing files in the selected output directory.')
+    args = parser.parse_args()
+    datasets = ['adult', 'news', 'king', 'intrusion']
+    if not args.overwrite:
+        existing = [args.output_dir / name for name in datasets
+                    if (args.output_dir / name).exists() and any((args.output_dir / name).iterdir())]
+        if existing:
+            parser.error('Output already contains files; choose a fresh directory or specify --overwrite.')
+    for dataset_name in datasets:
         data_manager = preprocess_by_name(dataset_name)
-        save_path = './processed_data_old/' + str(dataset_name) + '/'
+        save_path = str(args.output_dir / dataset_name) + os.sep
         if not os.path.exists(save_path):
             os.makedirs(save_path)
 
