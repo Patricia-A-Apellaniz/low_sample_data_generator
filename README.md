@@ -34,22 +34,22 @@ source .venv/bin/activate  # Linux/macOS; on Windows use .venv\\Scripts\\activat
 python -m pip install -r requirements.txt
 ```
 
-The historical file mixes pinned and unpinned libraries. Direct imports also require PyTorch, joblib and SciPy; exact compatible versions have not been independently established. The commands below document the workflow; they are not a claim that the current environment has been independently tested.
+The dependency file mixes pinned and unpinned libraries; the audit constraints provide observed compatible versions for a CPU environment.
 
 ## Running the experiments
 
 Configure paths, models, sample sizes and experimental settings in `main.py`.
 
 ```bash
-python data/preprocess_data.py
+python data/preprocess_data.py --output-dir data/processed_data_old
 python main.py
 ```
 
-Preprocessing may download public benchmark datasets. Review the data setup before training; existing results are under `results/`.
+Preprocessing may download public benchmark datasets. By default regenerated data are written separately; select `--output-dir data/processed_data` only when intentionally replacing the original inputs, and use `--overwrite` only after preserving the original files. Review the data setup before training; existing results are under `results/`.
 
 ## Data and reproducibility
 
-The article describes experiments on public tabular benchmarks, including [Adult](https://archive.ics.uci.edu/dataset/2/adult), [Letter Recognition](https://archive.ics.uci.edu/dataset/59/letter+recognition), and the additional [Online News Popularity](https://archive.ics.uci.edu/dataset/332/online+news+popularity) and [KDD Cup 1999](https://archive.ics.uci.edu/dataset/130/kdd+cup+1999+data) benchmarks. The UCI catalogue currently lists Letter Recognition, Online News Popularity and KDD Cup 1999 under CC BY 4.0; retain dataset attribution and verify the precise copies used. See the article's dataset section and appendices for the complete list.
+The preprocessing entry point uses the Adult, Online News Popularity, King County house sales and Intrusion benchmarks via SDV demo data. Consult the paper for the original sources and experimental subsets; retain primary-source attribution and verify dataset-specific terms before redistribution.
 
 - Cite the original data providers as well as the publication. Public availability is not a blanket right to redistribute data or pretrained artifacts.
 - Dataset-specific licenses, consent conditions and access restrictions remain applicable. The repository software license does not override them.
@@ -83,3 +83,16 @@ The repository's original software is distributed under the [MIT License](LICENS
 ## Contact
 
 Patricia A. Apellániz - [Research website](https://patricia-a-apellaniz.github.io/) - [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
+
+
+## Technical checks
+
+A CPU smoke test passed during the 23 December 2026 audit in a shared Python 3.9 environment (VAE forward/backward and SDV metadata on synthetic data). It uses generated fixtures, not the paper's datasets, and does not reproduce the published tables or verify the complete experiment protocol. The constraints file records observed package versions, not the original experimental environment or a complete dependency lock. To attempt the same check in a clean environment (Linux, with [uv](https://docs.astral.sh/uv/)):
+
+```bash
+uv venv --python 3.9 .venv
+uv pip install --python .venv/bin/python --torch-backend cpu -r requirements.txt -c constraints-audit.txt
+.venv/bin/python scripts/smoke_test.py
+```
+
+The standalone clean-environment installation has not yet been verified for this repository. Historical configurations, data and results remain unchanged.
