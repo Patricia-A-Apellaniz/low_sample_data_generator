@@ -24,7 +24,6 @@ import torch
 np.random.seed(42)
 torch.manual_seed(42)
 torch.set_num_threads(1)
-
 import main
 from gen_model.base_model.vae_model import VariationalAutoencoder
 params = dict(input_dim=2, feat_distributions=[('gaussian', 2)] * 2,
@@ -42,6 +41,19 @@ assert torch.isfinite(loss)
 loss.backward()
 assert any(p.grad is not None for p in model.parameters())
 print('Synthetic model forward, loss and backward: PASS')
+
+# Exercise the real model save/load methods with a synthetic checkpoint.
+import tempfile
+with tempfile.TemporaryDirectory() as checkpoint_dir:
+    checkpoint = Path(checkpoint_dir) / 'weights.pt'
+    model.save(checkpoint)
+    restored = type(model)(params)
+    restored.load(checkpoint)
+    for key, tensor in model.state_dict().items():
+        torch.testing.assert_close(restored.state_dict()[key], tensor, rtol=0, atol=0)
+print('Restricted weights-only checkpoint round-trip: PASS')
+
+
 sys.path.insert(0, str(ROOT / 'data'))
 import preprocess_data
 import pandas as pd
@@ -50,3 +62,18 @@ df = pd.DataFrame({'x': np.arange(8), 'label': np.arange(8) % 2})
 dm = DataManager('fixture', df.copy(), df.copy())
 assert set(dm.get_metadata().columns) == set(df.columns)
 print('SDV metadata on synthetic fixture: PASS')
+
+# Tiny real SDV fit/sample operations (not paper training runs).
+from sdv.single_table import CTGANSynthesizer, TVAESynthesizer
+for cls in (CTGANSynthesizer, TVAESynthesizer):
+    kwargs = {'epochs': 1, 'batch_size': 20, 'cuda': False}
+    if cls is CTGANSynthesizer:
+        kwargs.update(generator_dim=(8,), discriminator_dim=(8,), embedding_dim=4, pac=2)
+    else:
+        kwargs.update(compress_dims=(8,), decompress_dims=(8,), embedding_dim=4)
+    synth = cls(dm.metadata, **kwargs)
+    synth.fit(df)
+    samples = synth.sample(num_rows=4)
+    assert samples.shape == (4, 2)
+    assert list(samples.columns) == list(df.columns)
+print('CTGAN and TVAE synthetic fit/sample: PASS')

@@ -59,7 +59,7 @@ def train(params, seed, args, dataset_name=None):
             pretrained_vae = get_pretrained_vae(args)
             print(Fore.GREEN + 'Loading pretrained VAE: ' + pretrained_vae + Style.RESET_ALL)
 
-            model.load_state_dict(torch.load(pretrained_vae))
+            model.load_state_dict(torch.load(pretrained_vae, weights_only=True))
         print(Fore.GREEN + 'Training VAE with parameters: ' + str(train_params) + Style.RESET_ALL)
         start_time = time.time()
         training_results = model.fit(data, train_params)
@@ -74,7 +74,7 @@ def train(params, seed, args, dataset_name=None):
 
     else:
         # Load already trained model
-        model.load_state_dict(torch.load(log_name))
+        model.load_state_dict(torch.load(log_name, weights_only=True))
     # Obtain and save synthetic samples using training data
     n_gen = args['generated_samples']
     # Print number of samples to generate

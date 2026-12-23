@@ -1,13 +1,14 @@
-numpy==1.24.3
-pandas==2.0.3
-sdv
-scikit-learn
-colorama
-tabulate
-matplotlib
-seaborn
-torch
-joblib
-scipy
-tqdm
-PyYAML
+# Tested on Python 3.12; see SECURITY.md and constraints-audit.txt.
+colorama==0.4.6
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==2.3.3
+pyyaml==6.0.5
+scikit-learn==1.10.0
+scipy==1.18.1
+sdv==1.39.0
+seaborn==0.13.2
+tabulate==0.10.0
+torch==2.16.0
+tqdm==4.70.2
