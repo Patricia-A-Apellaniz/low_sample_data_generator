@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated publication."
+title: "Artificial Inductive Bias"
+type: software
+authors:
+  - family-names: "Apellániz"
+    given-names: "Patricia A."
+  - family-names: "Parras"
+    given-names: "Juan"
+repository-code: https://github.com/Patricia-A-Apellaniz/low_sample_data_generator
+license: MIT
+preferred-citation:
+  type: article
+  title: "Artificial inductive bias for synthetic tabular data generation in data-scarce scenarios"
+  authors:
+    - family-names: "Apellániz"
+      given-names: "Patricia A."
+    - family-names: "Jiménez"
+      given-names: "Ana"
+    - family-names: "Arroyo Galende"
+      given-names: "Borja"
+    - family-names: "Parras"
+      given-names: "Juan"
+    - family-names: "Zazo"
+      given-names: "Santiago"
+  journal: "Neurocomputing"
+  year: 2025
+  doi: 10.1016/j.neucom.2025.131122
+  volume: "652"
